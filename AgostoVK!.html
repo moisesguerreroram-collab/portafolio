@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgostoVK | Carteras & Bolsos & Accesorios</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Elegante Serif) & Plus Jakarta Sans (Limpia Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos elegantes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF8F5',
+                        sand: '#EFEAE2',
+                        taupe: '#D6CCC2',
+                        charcoal: '#1C1B1A',
+                        gold: '#FFC0CB',
+                        'gold-dark': '#FF69B4',
+                        pinkstrong: '#FF69B4',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animaciones suaves y detalles boutique */
+        body {
+            background-color: #FAF8F5;
+            color: #1C1B1A;
+        }
+        
+        .product-card-img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .product-card:hover .product-card-img {
+            transform: scale(1.05);
+        }
+
+        /* Ocultar barra de scroll en filtros horizontales móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animación sutil para botón flotante */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .whatsapp-float {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-white flex flex-col min-h-screen">
+
+    <!-- =====================================================================
+         ENCABEZADO / NAVEGACIÓN
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-charcoal/90 backdrop-blur-md border-b border-sand transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo / Nombre de la marca -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-sand">
+                        Agosto<span class="text-pinkstrong italic font-normal">VK</span>
+                    </span>
+                </a>
+
+                <!-- Navegación Desktop -->
+                <nav class="hidden md:flex items-center space-x-9 text-sm font-medium tracking-wide text-cream/80">
+                    <a href="#inicio" class="hover:text-pinkstrong transition-colors">Inicio</a>
+                    <a href="#catalogo" class="hover:text-pinkstrong transition-colors">Colección</a>
+                    <a href="#nosotros" class="hover:text-pinkstrong transition-colors">Esencia</a>
+                    <a href="#contacto" class="hover:text-pinkstrong transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Acciones / Enlace directo a Instagram -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <a id="header-ig-link" href="https://www.instagram.com/agosto.vk/" target="_blank" rel="noopener noreferrer" 
+                       class="flex items-center gap-2 px-4 py-2 rounded-full border border-cream/20 hover:border-pinkstrong hover:bg-pinkstrong hover:text-charcoal text-cream text-xs sm:text-sm font-medium transition-all duration-300">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span class="hidden sm:inline">@agosto.vk</span>
+                    </a>
+                    
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-charcoal hover:text-gold focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sand px-6 py-4 space-y-3">
+            <a href="#inicio" class="block py-2 text-sm font-medium text-charcoal hover:text-gold">Inicio</a>
+            <a href="#catalogo" class="block py-2 text-sm font-medium text-charcoal hover:text-gold">Colección</a>
+            <a href="#nosotros" class="block py-2 text-sm font-medium text-charcoal hover:text-gold">Esencia AgostoVK</a>
+            <a href="#contacto" class="block py-2 text-sm font-medium text-charcoal hover:text-gold">Contacto</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         HERO BANNER BOUTIQUE
+         ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Texto Principal -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <h1 class="font-serif text-4xl sm:text-3xl lg:text-6xl font-semibold text-charcoal leading-tight">
+                        El equilibrio perfecto en comodidad y <span class="italic font-normal text-gold-dark">estilo</span>.
+                    </h1>
+                    
+                    <p class="text-base sm:text-l text-charcoal/75 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        AGOSTOVK tiene los accesorios perfectos para complementar tus días y llevar en él todo lo que necesitas, con el espacio y resistencia que amamos.
+                    </p>
+                    
+                    <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#catalogo" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-charcoal text-white text-sm font-medium tracking-wide hover:bg-gold transition-colors duration-300 shadow-sm text-center">
+                            Explorar Catálogo
+                        </a>
+                        <a id="hero-ig-link" href="https://instagram.com/agosto.vk" target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white text-charcoal border border-taupe hover:border-charcoal text-sm font-medium tracking-wide transition-colors duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-instagram"></i>
+                            Síguenos en Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Composición Visual Boutique -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Marco decorativo -->
+                        <div class="absolute -inset-3 rounded-3xl border border-gold/40 translate-x-2 translate-y-2 pointer-events-none"></div>
+                        <div class="relative rounded-3xl overflow-hidden bg-white shadow-xl aspect-[4/3]">
+                            <!-- Imagen principal de portada (reemplazable) -->
+                            <img src="img/agostovk/100091933guuh.jpg" 
+                                 onerror="this.src='https://placehold.co/800x600/EFEAE2/1C1B1A?text=AgostoVK+Collection'"
+                                 alt="Colección de bolsos AgostoVK" 
+                                 class="w-full h-full object-cover">
+                            
+                            <!-- Tarjeta flotante informativa -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cream/95 backdrop-blur-md px-5 py-3.5 rounded-2xl shadow-md border border-sand">
+                                <p class="text-xs uppercase tracking-wider text-gold-dark font-semibold">Pedidos Directos</p>
+                                <p class="text-sm font-serif text-charcoal mt-0.5">Atención personalizada vía WhatsApp</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CATÁLOGO INTERACTIVO
+         ===================================================================== -->
+    <main id="catalogo" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+        
+        <!-- Encabezado de sección -->
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <h2 class="font-semibold text-3xl sm:text-4x2 font-semibold text-gold-dark">NUESTRO CATÁLOGO</h2>
+            <p class="text-sm sm:text-3x2 text-charcoal/100 font-light">
+                Explora los detalles de cada diseño y realiza tu pedido directamente por WhatsApp con un solo clic.
+            </p>
+        </div>
+
+        <!-- Barra de Controles: Filtros por Categoría y Buscador -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-10 pb-6 border-b border-sand">
+            
+            <!-- Botones de Categoría -->
+            <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-2 md:pb-0">
+                <button data-category="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-charcoal text-white shadow-sm">
+                    Todos
+                </button>
+                <button data-category="carteras" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-white text-charcoal/80 border border-sand hover:border-gold">
+                    Carteras
+                </button>
+                <button data-category="carterasdemano" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-white text-charcoal/80 border border-sand hover:border-gold">
+                    Carteras de Mano
+                </button>
+                <button data-category="bandoleras" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all whitespace-nowrap bg-white text-charcoal/80 border border-sand hover:border-gold">
+                    Bandoleras
+                </button>
+            </div>
+
+            <!-- Buscador -->
+            <div class="relative w-full md:w-72">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-charcoal/40 text-sm"></i>
+                <input type="text" id="search-input" placeholder="Buscar modelo..." 
+                       class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-sand text-sm text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-gold transition-colors">
+            </div>
+        </div>
+
+        <!-- Grid de Productos (Renderizado dinámicamente con JS) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Las tarjetas se insertan aquí mediante JavaScript -->
+        </div>
+
+        <!-- Estado vacío si no hay coincidencias de búsqueda -->
+        <div id="empty-state" class="hidden text-center py-16 space-y-4">
+            <div class="w-16 h-16 rounded-full bg-sand/70 text-charcoal/50 flex items-center justify-center mx-auto text-2xl">
+                <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h3 class="font-serif text-xl text-charcoal">No encontramos bolsos con esa búsqueda</h3>
+            <p class="text-sm text-charcoal/60">Intenta con otro término o explora todas las categorías.</p>
+            <button id="reset-filters-btn" class="px-6 py-2.5 rounded-full bg-charcoal text-white text-xs font-medium hover:bg-gold transition-colors">
+                Ver todos los bolsos
+            </button>
+        </div>
+
+    </main>
+
+    <!-- =====================================================================
+         SECCIÓN ESENCIA / CÓMO COMPRAR
+         ===================================================================== -->
+    <section id="nosotros" class="bg-sand/50 border-y border-sand py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-3xl bg-cream/80 border border-sand space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-charcoal">Diseño & Calidad</h3>
+                    <p class="text-sm text-charcoal/70 font-light leading-relaxed">
+                        Acabados cuidados, herrajes dorados y texturas seleccionadas para elevar cualquier atuendo.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-cream/80 border border-sand space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-charcoal">Compra Directa y Rápida</h3>
+                    <p class="text-sm text-charcoal/70 font-light leading-relaxed">
+                        Elige tu bolso y color favorito; te llevamos directo a nuestro WhatsApp con tu pedido listo para coordinar envío o entrega.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-cream/80 border border-sand space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-sand text-gold-dark flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-charcoal">Comunidad AgostoVK</h3>
+                    <p class="text-sm text-charcoal/70 font-light leading-relaxed">
+                        Síguenos en Instagram para ver videos reales, combinaciones de outfits y nuevos lanzamientos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer id="contacto" class="bg-charcoal text-cream pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+                
+                <!-- Marca -->
+                <div class="space-y-4">
+                    <span class="font-serif text-3xl font-bold tracking-wider text-white">
+                        Agosto<span class="text-gold italic font-normal">VK</span>
+                    </span>
+                    <p class="text-sm text-cream/70 font-light max-w-xs leading-relaxed">
+                        Boutique de bolsos y accesorios femeninos. Estilo, practicidad y elegancia pensados para ti.
+                    </p>
+                </div>
+
+                <!-- Enlaces Rápidos -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-lg text-white">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/70 font-light">
+                        <li><a href="#inicio" class="hover:text-gold transition-colors">Inicio</a></li>
+                        <li><a href="#catalogo" class="hover:text-gold transition-colors">Catálogo Completo</a></li>
+                        <li><a href="#nosotros" class="hover:text-gold transition-colors">Sobre AgostoVK</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacto Directo -->
+                <div class="space-y-4">
+                    <h4 class="font-serif text-lg text-white">Conecta con Nosotros</h4>
+                    <p class="text-sm text-cream/70 font-light">
+                        ¿Tienes dudas sobre disponibilidad o envíos? Escríbenos directamente:
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-1">
+                        <a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-charcoal font-medium text-sm transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            WhatsApp
+                        </a>
+                        <a id="footer-ig-link" href="https://instagram.com/agostovk" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold hover:bg-gold-dark text-charcoal font-medium text-sm transition-colors">
+                            <i class="fa-brands fa-instagram text-base"></i>
+                            @agostovk
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-cream/50 gap-4">
+                <p>©<span id="current-year"></span> AgostoVK. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         BOTÓN FLOTANTE DE WHATSAPP
+         ===================================================================== -->
+    <a id="floating-wa-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"
+       class="whatsapp-float fixed bottom-6 right-6 z-40 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-lg transition-all">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline text-sm font-medium tracking-wide">¿Te ayudamos?</span>
+    </a>
+
+    <!-- =====================================================================
+         MODAL DE VISTA RÁPIDA (QUICK VIEW)
+         ===================================================================== -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-charcoal/60 backdrop-blur-sm transition-opacity">
+        <div class="relative w-full max-w-4xl bg-cream rounded-3xl shadow-2xl overflow-hidden border border-sand max-h-[90vh] flex flex-col md:flex-row animate-fadeIn">
+            
+            <!-- Botón Cerrar Modal -->
+            <button id="close-modal-btn" aria-label="Cerrar ventana"
+                    class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-charcoal text-charcoal hover:text-white flex items-center justify-center shadow-md transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Columna Izquierda: Galería de Imágenes -->
+            <div class="w-full md:w-1/2 bg-sand/40 p-6 flex flex-col justify-between">
+                <div class="relative rounded-2xl overflow-hidden bg-white aspect-square shadow-inner">
+                    <img id="modal-main-img" src="" alt="Vista previa del bolso" class="w-full h-full object-cover transition-all duration-300">
+                </div>
+                
+                <!-- Miniaturas de galería -->
+                <div id="modal-thumbnails" class="flex items-center justify-center gap-3 mt-4 overflow-x-auto py-1">
+                    <!-- Miniaturas generadas por JS -->
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Detalles y Botón WhatsApp -->
+            <div class="w-full md:w-1/2 p-6 sm:p-8 overflow-y-auto flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="text-xs uppercase tracking-widest text-gold-dark font-semibold" id="modal-category">Categoría</div>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal leading-snug">Nombre del Bolso</h3>
+                    <p id="modal-price" class="text-xl font-medium text-charcoal/90">$00.00</p>
+                    
+                    <p id="modal-description" class="text-sm text-charcoal/75 font-light leading-relaxed">
+                        Descripción detallada del artículo.
+                    </p>
+
+                    <!-- Características destacadas -->
+                    <ul id="modal-features" class="pt-3 space-y-1.5 text-xs text-charcoal/70 border-t border-sand">
+                        <!-- Características generadas por JS -->
+                    </ul>
+                </div>
+
+                <!-- Botones de Acción en Modal -->
+                <div class="pt-4 space-y-3">
+                    <a id="modal-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3.5 px-6 rounded-full bg-charcoal hover:bg-[#25D366] text-white font-medium text-sm tracking-wide transition-colors duration-300 flex items-center justify-center gap-2.5 shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Pedir por WhatsApp</span>
+                    </a>
+                    <p class="text-[11px] text-center text-charcoal/50">
+                        Serás redirigido a nuestro chat oficial de AgostoVK con el modelo ya seleccionado.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT & CONFIGURACIÓN DE LA TIENDA
+         ===================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * 1. CONFIGURACIÓN PRINCIPAL DE AGOSTOVK (FÁCIL DE EDITAR)
+         * ===================================================================
+         */
+        const STORE_CONFIG = {
+            storeName: "AgostoVK",
+            // IMPORTANTE: Reemplaza este número con tu WhatsApp real (código de país + número, sin '+' ni espacios)
+            whatsappNumber: "584120000000", 
+            // Enlace a tu cuenta oficial de Instagram
+            instagramUrl: "https://www.instagram.com/agosto.vk/"
+        };
+
+        /**
+         * ===================================================================
+         * 2. CATÁLOGO DE PRODUCTOS (ARTÍCULOS INDIVIDUALES)
+         * ===================================================================
+         */
+        const PRODUCTS = [
+            {
+                id: "cartera-blanco-marfil",
+                name: "Cartera Tote Mariposas (Negra)",
+                category: "carteras",
+                categoryLabel: "Carteras",
+                price: "$45",
+                localImage: "cartera-negra.jpg",
+                fallbackImage: "img/agostovk/1000919342.jpg",
+              
+                description: "Diseño amplio y con mucho estilo en fondo negro con estampado de mariposas en tonos dorados y crema, ideal para llevar lo que necesitas en el día a día con un toque femenino y elegante.",
+                features: [
+                    "Cuerpo negro texturizado con estampado de mariposas en tonos dorados",
+                    "Doble asa larga lisa en negro para llevar cómodamente al hombro",
+                    "Ribete superior limpio y sujeciones metálicas en las asas"
+                ]
+            },
+            {
+                id: "cartera-marron",
+                name: "Cartera Tote Animal Print (Marrón)",
+                category: "carteras",
+                categoryLabel: "Carteras",
+                price: "$45",
+                localImage: "cartera-marron.jpg",
+                fallbackImage: "img/agostovk/1000919341.jpg",
+               
+                description: "Diseño amplio y con carácter en estampado de leopardo en tonos marrones y negro, ideal para llevar todo lo que necesitas con un toque moderno y sofisticado. Perfecta para elevar cualquier look casual o de diario.",
+                features: [
+                   "Estampado animal print en tonos marrones con bordes en negro",
+                   "Doble asa larga y cómoda en acabado liso negro para llevar al hombro",
+                   "Detalles de remaches metálicos dorados en las sujeciones y placa frontal"
+                ]
+            },
+            {
+                id: "cartera-de-mano-negra",
+                name: "Cartera de Mano Negra",
+                category: "carterasdemano",
+                categoryLabel: "Carteras de Mano",
+                price: "$40",
+                localImage: "bolso-negro.jpg",
+                fallbackImage: "img/agostovk/1000919336.jpg",
+                
+                description: "Bolso de mano estructurado en acabado negro texturizado, con un diseño clásico y elegante que combina fácilmente con outfits formales o casuales. Destaca por su correa frontal con hebilla y punta metálica dorada.",
+                features: [
+                   "Acabado en textura granulada color negro de estructura firme",
+                   "Solapa frontal con correa vertical, hebilla y detalle de punta en dorado",
+                   "Asa superior rígida con herrajes dorados y argollas laterales para correa adicional"
+                ]
+            },
+            {
+                id: "cartera-de-mano-blanca",
+                name: "Cartera de Mano Blanca",
+                category: "carterasdemano",
+                categoryLabel: "Carteras de Mano",
+                price: "$40",
+                localImage: "cartera-blanca.jpg",
+                fallbackImage: "img/agostovk/1000919335.jpg",
+               
+                description: "Diseño estructurado y con carácter en tono blanco marfil con ribetes oscuros y detalle frontal en crema, ideal para llevar lo que necesites con un aire moderno y sofisticado.",
+                features: [
+                    "Perfilado oscuro en los bordes de la solapa y los materiales que marca la forma de la pieza.",
+                    "Tira vertical en tono crema con herraje dorado al frente para sujetar la solapa.",
+                    "Asa corta en la parte superior y argolla lateral dorada para enganchar una correa más larga,"
+                ]
+            },
+            {
+                id: "cartera-de-mano-rosada",
+                name: "Cartera de Mano Rosada",
+                category: "carterasdemano",
+                categoryLabel: "Carteras de Mano",
+                price: "$44",
+                localImage: "carterademanorosada.jpg",
+                fallbackImage: "img/agostovk/1000919340.jpg",
+                gallery: [
+                    { local: "tote-mariposas.jpg", fallback: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80" }
+                ],
+                description: "Delicada cartera estructurada en rosa pastel combinada con detalles en tono crema, bordes en contraste y herrajes dorados. Ideal para dar un toque femenino y sofisticado.",
+                features: [
+                    "Combinación bicolor rosa pastel y crema",
+                    "Cierre superior con cremallera y solapa con hebilla",
+                    "Asa de mano ergonómica + argollas laterales"
+                ]
+            },
+            {
+                id: "bandoleras",
+                name: "Bandoleras (Blanca y Roja)",
+                category: "bandoleras",
+                categoryLabel: "Bandoleras",
+                price: "$35",
+                localImage: "bandoleras.jpg",
+                fallbackImage: "img/agostovk/1000919358.jpg",
+                gallery: [
+                    { local: "porta-celular.jpg", fallback: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80" }
+                ],
+                description: "Bolso cruzado compacto y súper práctico, diseñado especialmente para llevar tu teléfono móvil, tarjetas, efectivo y llaves con total comodidad y estilo.",
+                features: [
+                    "Compartimento frontal dedicado para smartphone",
+                    "Cierres metálicos dorados de deslizamiento suave",
+                    "Lo encuentras en dos tonos (consultar al pedir)"
+                ]
+            }
+        ];
+
+        /**
+         * ===================================================================
+         * 3. ESTADO DE LA APLICACIÓN Y FUNCIONES AUXILIARES
+         * ===================================================================
+         */
+        let currentCategory = "all";
+        let searchQuery = "";
+
+        // Genera el enlace oficial de WhatsApp con mensaje personalizado
+        function buildWhatsAppUrl(productName) {
+            const baseUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+            let message = "";
+            if (productName) {
+                message = `¡Hola ${STORE_CONFIG.storeName}! ✨ Me encantó el modelo *${productName}*. ¿Me podrías dar información sobre precio y disponibilidad?`;
+            } else {
+                message = `¡Hola ${STORE_CONFIG.storeName}! ✨ Estuve viendo su catálogo web y me gustaría recibir asesoría sobre sus bolsos disponibles.`;
+            }
+            return `${baseUrl}?text=${encodeURIComponent(message)}`;
+        }
+
+        // Inicializar enlaces globales (Instagram y WhatsApp general)
+        function initGlobalLinks() {
+            document.getElementById("header-ig-link").href = STORE_CONFIG.instagramUrl;
+            document.getElementById("hero-ig-link").href = STORE_CONFIG.instagramUrl;
+            document.getElementById("footer-ig-link").href = STORE_CONFIG.instagramUrl;
+
+            const generalWaUrl = buildWhatsAppUrl();
+            document.getElementById("footer-wa-link").href = generalWaUrl;
+            document.getElementById("floating-wa-btn").href = generalWaUrl;
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+        }
+
+        /**
+         * ===================================================================
+         * 4. RENDERIZADO DEL CATÁLOGO INTERACTIVO
+         * ===================================================================
+         */
+        function renderProducts() {
+            const grid = document.getElementById("products-grid");
+            const emptyState = document.getElementById("empty-state");
+            grid.innerHTML = "";
+
+            // Filtrar por categoría y término de búsqueda
+            const filtered = PRODUCTS.filter(product => {
+                const matchesCategory = currentCategory === "all" || product.category === currentCategory;
+                const searchLower = searchQuery.toLowerCase().trim();
+                const matchesSearch = !searchLower || 
+                    product.name.toLowerCase().includes(searchLower) ||
+                    product.description.toLowerCase().includes(searchLower) ||
+                    product.categoryLabel.toLowerCase().includes(searchLower);
+                
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+
+            filtered.forEach(product => {
+                const waLink = buildWhatsAppUrl(product.name);
+
+                // Crear elemento de tarjeta
+                const card = document.createElement("article");
+                card.className = "product-card group bg-white rounded-3xl border border-sand/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between";
+
+                card.innerHTML = `
+                    <div>
+                        <!-- Contenedor de Imagen -->
+                        <div class="relative aspect-[4/5] bg-sand/30 overflow-hidden cursor-pointer" onclick="openQuickView('${product.id}')">
+                            <img src="${product.localImage}" 
+                                 onerror="this.onerror=null; this.src='${product.fallbackImage}';"
+                                 alt="${product.name}" 
+                                 class="product-card-img w-full h-full object-cover">
+
+                            <!-- Botón flotante Vista Rápida -->
+                            <button type="button" 
+                                    onclick="event.stopPropagation(); openQuickView('${product.id}')"
+                                    class="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-full bg-white/95 hover:bg-charcoal text-charcoal hover:text-white flex items-center justify-center shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300"
+                                    title="Vista rápida y detalles">
+                                <i class="fa-regular fa-eye text-sm"></i>
+                            </button>
+                        </div>
+
+                        <!-- Información del Producto -->
+                        <div class="p-5 pb-3 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-charcoal/50 font-medium">
+                                <span>${product.categoryLabel}</span>
+                            </div>
+                            
+                            <h3 onclick="openQuickView('${product.id}')" 
+                                class="font-serif text-lg font-semibold text-charcoal hover:text-gold-dark cursor-pointer transition-colors leading-snug">
+                                ${product.name}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Botones inferiores de la tarjeta -->
+                    <div class="p-5 pt-3 flex items-center gap-2">
+                        <a href="${waLink}" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="flex-1 py-2.5 px-4 rounded-full bg-charcoal hover:bg-[#25D366] text-white text-xs font-medium tracking-wide transition-colors duration-300 flex items-center justify-center gap-2 shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Pedir por WhatsApp</span>
+                        </a>
+                        <button type="button" 
+                                onclick="openQuickView('${product.id}')"
+                                class="py-2.5 px-3.5 rounded-full border border-sand hover:border-charcoal text-charcoal text-xs font-medium transition-colors"
+                                title="Ver más detalles">
+                            Detalles
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * ===================================================================
+         * 5. LÓGICA DEL MODAL DE VISTA RÁPIDA (QUICK VIEW)
+         * ===================================================================
+         */
+        window.openQuickView = function(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            // Llenar textos base
+            document.getElementById("modal-category").textContent = product.categoryLabel;
+            document.getElementById("modal-title").textContent = product.name;
+            document.getElementById("modal-price").textContent = product.price;
+            document.getElementById("modal-description").textContent = product.description;
+
+            // Imagen principal y enlace de WhatsApp
+            const mainImg = document.getElementById("modal-main-img");
+            mainImg.src = product.localImage;
+            mainImg.onerror = function() {
+                this.onerror = null;
+                this.src = product.fallbackImage;
+            };
+
+            document.getElementById("modal-whatsapp-btn").href = buildWhatsAppUrl(product.name);
+
+            // Renderizar miniaturas de la galería si existen varias fotos
+            const thumbsContainer = document.getElementById("modal-thumbnails");
+            const galleryItems = product.gallery && product.gallery.length > 0 
+                ? product.gallery 
+                : [{ local: product.localImage, fallback: product.fallbackImage }];
+
+            if (galleryItems.length > 1) {
+                thumbsContainer.classList.remove("hidden");
+                thumbsContainer.innerHTML = galleryItems.map((imgObj, i) => `
+                    <button type="button" 
+                            onclick="setModalMainImage('${imgObj.local}', '${imgObj.fallback}')"
+                            class="w-14 h-14 rounded-xl overflow-hidden border-2 ${i === 0 ? 'border-gold' : 'border-transparent hover:border-taupe'} bg-white flex-shrink-0 transition-all">
+                        <img src="${imgObj.local}" 
+                             onerror="this.onerror=null; this.src='${imgObj.fallback}';" 
+                             alt="Vista ${i + 1}" 
+                             class="w-full h-full object-cover">
+                    </button>
+                `).join("");
+            } else {
+                thumbsContainer.classList.add("hidden");
+                thumbsContainer.innerHTML = "";
+            }
+
+            // Llenar características
+            const featuresList = document.getElementById("modal-features");
+            featuresList.innerHTML = product.features.map(f => `
+                <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-gold text-[10px]"></i>
+                    <span>${f}</span>
+                </li>
+            `).join("");
+
+            // Mostrar modal
+            const modal = document.getElementById("quick-view-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        };
+
+        window.setModalMainImage = function(localSrc, fallbackSrc) {
+            const mainImg = document.getElementById("modal-main-img");
+            mainImg.src = localSrc;
+            mainImg.onerror = function() {
+                this.onerror = null;
+                this.src = fallbackSrc;
+            };
+        };
+
+        function closeQuickView() {
+            const modal = document.getElementById("quick-view-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.style.overflow = "";
+        }
+
+        /**
+         * ===================================================================
+         * 6. EVENT LISTENERS (FILTROS, BUSCADOR, MENÚ MÓVIL Y MODAL)
+         * ===================================================================
+         */
+        document.addEventListener("DOMContentLoaded", () => {
+            initGlobalLinks();
+            renderProducts();
+
+            // Filtros por categoría
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            filterBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove("bg-charcoal", "text-white", "shadow-sm");
+                        b.classList.add("bg-white", "text-charcoal/80", "border", "border-sand");
+                    });
+                    btn.classList.remove("bg-white", "text-charcoal/80", "border", "border-sand");
+                    btn.classList.add("bg-charcoal", "text-white", "shadow-sm");
+
+                    currentCategory = btn.getAttribute("data-category");
+                    renderProducts();
+                });
+            });
+
+            // Buscador en tiempo real
+            const searchInput = document.getElementById("search-input");
+            searchInput.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+
+            // Botón restablecer filtros
+            document.getElementById("reset-filters-btn").addEventListener("click", () => {
+                currentCategory = "all";
+                searchQuery = "";
+                searchInput.value = "";
+                filterBtns.forEach(b => {
+                    if (b.getAttribute("data-category") === "all") {
+                        b.click();
+                    }
+                });
+            });
+
+            // Menú móvil
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            mobileMenuBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+            });
+
+            // Cerrar menú móvil al hacer clic en un enlace
+            mobileMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+            });
+
+            // Cerrar modal con botón X o haciendo clic fuera del contenido
+            document.getElementById("close-modal-btn").addEventListener("click", closeQuickView);
+            document.getElementById("quick-view-modal").addEventListener("click", (e) => {
+                if (e.target.id === "quick-view-modal") {
+                    closeQuickView();
+                }
+            });
+
+            // Cerrar modal con tecla Escape
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeQuickView();
+            });
+        });
+    </script>
+</body>
+</html>
